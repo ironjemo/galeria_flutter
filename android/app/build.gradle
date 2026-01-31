@@ -1,0 +1,45 @@
+// ---------------------------------------------------------------------------
+// plugins: Definición de plugins usados por el módulo app
+// ---------------------------------------------------------------------------
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"
+    //id 'com.google.gms.google-services' // ✅ Plugin de Google Services necesario para Firebase
+}
+
+android {
+    namespace = "com.example.galeria_flutter"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.galeria_flutter"
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
+        // ✅ Permiso de internet para Firebase (si no está ya)
+        // <uses-permission android:name="android.permission.INTERNET"/>
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
